@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Η Πικερμική Πανίδα - Μαθητική Παρουσίαση</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C5F2E;
+            --secondary: #97BC62;
+            --accent: #D4A017;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #2C5F2E 100%);
+            color: white;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('images/miocene_landscape.jpg') center/cover no-repeat;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 160, 23, 0.9);
+            color: #1a1a2e;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: white;
+            opacity: 0.7;
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== WHAT IS SECTION ===== */
+        .what-is-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .what-is-text h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .what-is-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.2rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary), #4a8f4d);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .highlight-box p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            color: white;
+        }
+
+        .what-is-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .what-is-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            background: rgba(26,26,46,0.9);
+            color: white;
+            padding: 0.8rem 1rem;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* ===== LOCATION CARDS ===== */
+        .location-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .location-card {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .location-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .location-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .location-card p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline-section {
+            background: linear-gradient(180deg, #f8f9fa 0%, #e8f4e8 100%);
+            padding: 5rem 2rem;
+        }
+
+        .timeline-section > * {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 2rem);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 2rem);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 1.5rem;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .timeline-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .timeline-item:nth-child(even) .timeline-card {
+            border-left: none;
+            border-right: 4px solid var(--secondary);
+        }
+
+        .timeline-card:hover {
+            transform: scale(1.02);
+        }
+
+        .timeline-year {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* ===== THEORIES SECTION ===== */
+        .theories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .theory-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-top: 5px solid;
+            transition: transform 0.3s;
+        }
+
+        .theory-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .theory-card:nth-child(1) { border-top-color: #e74c3c; }
+        .theory-card:nth-child(2) { border-top-color: #3498db; }
+        .theory-card:nth-child(3) { border-top-color: #2ecc71; }
+
+        .theory-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .theory-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .theory-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .theory-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-main { background: #ffeaa7; color: #d35400; }
+        .badge-secondary { background: #dfe6e9; color: #2d3436; }
+
+        /* ===== CLIMATE CHART ===== */
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .chart-container h3 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* ===== ANIMALS SECTION ===== */
+        .animals-section {
+            background: #1a1a2e;
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .animals-section .section-header h2 {
+            color: var(--accent);
+        }
+
+        .animals-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .animals-filter {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+        }
+
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .animal-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .animal-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .animal-card.hidden {
+            display: none;
+        }
+
+        .animal-img-container {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .animal-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .animal-card:hover .animal-img-container img {
+            transform: scale(1.05);
+        }
+
+        .animal-category-badge {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cat-herbivore { background: #27ae60; color: white; }
+        .cat-carnivore { background: #e74c3c; color: white; }
+        .cat-omnivore { background: #f39c12; color: white; }
+        .cat-reptile { background: #8e44ad; color: white; }
+        .cat-primate { background: #2980b9; color: white; }
+
+        .animal-info {
+            padding: 1.2rem;
+        }
+
+        .animal-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.3rem;
+        }
+
+        .animal-latin {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 0.7rem;
+        }
+
+        .animal-desc {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.5;
+        }
+
+        .animal-fun-fact {
+            margin-top: 0.8rem;
+            padding: 0.6rem;
+            background: rgba(212,160,23,0.15);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ===== DIVERSITY CHART ===== */
+        .diversity-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #f8f9fa, #e8f4e8);
+        }
+
+        .diversity-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-box {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-box h3 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-section {
+            padding: 5rem 2rem;
+            background: #1a1a2e;
+        }
+
+        .gallery-section .section-header h2 {
+            color: var(--accent);
+        }
+
+        .gallery-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+            min-height: 200px;
+        }
+
+        .gallery-item:first-child img {
+            min-height: 400px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1.5rem 1rem 0.8rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay p {
+            font-size: 0.85rem;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .modal-body h3 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body .latin {
+            font-style: italic;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 1rem;
+        }
+
+        .modal-body p {
+            line-height: 1.7;
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* ===== FUN FACTS ===== */
+        .fun-facts-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--primary), #4a8f4d);
+            color: white;
+        }
+
+        .fun-facts-section .section-header h2 {
+            color: white;
+        }
+
+        .fun-facts-section .section-header p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .fact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .fact-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .fact-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.7rem;
+            color: var(--accent);
+        }
+
+        .fact-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* ===== QUIZ SECTION ===== */
+        .quiz-section {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-progress {
+            background: #e0e0e0;
+            border-radius: 50px;
+            height: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-progress-bar {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            height: 100%;
+            border-radius: 50px;
+            transition: width 0.5s;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-align: left;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #e8f4e8;
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .quiz-option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct-fb {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .quiz-feedback.wrong-fb {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .quiz-next-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            display: none;
+            transition: background 0.3s;
+        }
+
+        .quiz-next-btn:hover {
+            background: #4a8f4d;
+        }
+
+        .quiz-next-btn.show {
+            display: inline-block;
+        }
+
+        .quiz-score {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .quiz-score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .score-message {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .quiz-restart {
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .what-is-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 1rem;
+            }
+
+            .timeline-item {
+                padding-right: 0;
+                padding-left: 3rem;
+                justify-content: flex-start;
+            }
+
+            .timeline-item:nth-child(even) {
+                padding-left: 3rem;
+            }
+
+            .timeline-dot {
+                left: 1rem;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">🦴 Παλαιοντολογία · Β΄ Γυμνασίου</div>
+        <h1>Η <span>Πικερμική</span><br>Πανίδα</h1>
+        <p class="hero-subtitle">
+            Πριν από 7,2 εκατομμύρια χρόνια, στη σημερινή Αττική ζούσαν πίθηκοι, ρινόκεροι, 
+            μαχαιρόδοντες και γιγαντιαίες χελώνες. Ανακάλυψε τον κόσμο τους!
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">7,2</span>
+                <span class="stat-label">Εκατ. Χρόνια</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Είδη Ζώων</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Επιστ. Δημοσιεύσεις</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">190</span>
+                <span class="stat-label">Χρόνια Ανασκαφών</span>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator">▼</div>
+</section>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#what-is">Τι Είναι</a>
+    <a href="#discovery">Ανακάλυψη</a>
+    <a href="#theories">Θεωρίες</a>
+    <a href="#animals">Ζώα</a>
+    <a href="#gallery">Γκαλερί</a>
+    <a href="#quiz">Κουίζ</a>
+</nav>
+
+<!-- WHAT IS SECTION -->
+<section id="what-is">
+    <div class="section-header fade-in">
+        <div class="section-tag">Εισαγωγή</div>
+        <h2>Τι Είναι η Πικερμική Πανίδα;</h2>
+        <p>Μια συλλογή απολιθωμένων ζώων που άλλαξε την παγκόσμια παλαιοντολογία</p>
+    </div>
+
+    <div class="what-is-grid fade-in">
+        <div class="what-is-text">
+            <h3>Ο «Παρθενώνας» της Παλαιοντολογίας</h3>
+            <p>
+                Η <strong>Πικερμική Πανίδα</strong> είναι το σύνολο των απολιθωμένων ζώων που έζησαν 
+                στην Ελλάδα και ευρύτερα στην Ευρασία κατά το <strong>Ανώτερο Μειόκαινο</strong> — 
+                δηλαδή πριν από περίπου 7 έως 11 εκατομμύρια χρόνια.
+            </p>
+            <p>
+                Τα απολιθώματά τους βρέθηκαν κυρίως στις όχθες του χειμάρρου 
+                <strong>«Μεγάλο Ρέμα»</strong> κοντά στο <strong>Πικέρμι Αττικής</strong>, 
+                λίγα χιλιόμετρα βορειοανατολικά της Αθήνας.
+            </p>
+            <p>
+                Ο όρος «πικερμική πανίδα» έχει γίνει <strong>διεθνής επιστημονική ορολογία</strong> 
+                και χρησιμοποιείται από παλαιοντολόγους σε όλο τον κόσμο. Περισσότερες από 
+                <strong>500 επιστημονικές δημοσιεύσεις</strong> έχουν στον τίτλο τους τη λέξη «Πικέρμι».
+            </p>
+            <div class="highlight-box">
+                <h4>💡 Γνωρίζεις ότι...</h4>
+                <p>Το Πικέρμι αποκαλείται «Ακρόπολη της Παλαιοντολογίας» — ακριβώς όπως η Ακρόπολη 
+                των Αθηνών είναι σύμβολο του αρχαίου πολιτισμού, το Πικέρμι είναι σύμβολο 
+                της προϊστορικής ζωής!</p>
+            </div>
+        </div>
+        <div class="what-is-image">
+            <img src="images/museum_hall.jpg" alt="Μουσείο Παλαιοντολογίας Αθηνών">
+            <div class="image-caption">Μουσείο Παλαιοντολογίας και Γεωλογίας, Πανεπιστήμιο Αθηνών</div>
+        </div>
+    </div>
+
+    <div class="fade-in" style="margin-top: 3rem;">
+        <h3 style="text-align:center; color: var(--primary); margin-bottom: 1.5rem; font-size: 1.3rem;">
+            Πού Βρέθηκαν τα Απολιθώματα;
+        </h3>
+        <div class="location-cards">
+            <div class="location-card">
+                <div class="icon">📍</div>
+                <p>Πικέρμι Αττικής<br><small style="color:#999">(κύρια θέση)</small></p>
+            </div>
+            <div class="location-card">
+                <div class="icon">📍</div>
+                <p>Πύργος Βασιλίσσης</p>
+            </div>
+            <div class="location-card">
+                <div class="icon">📍</div>
+                <p>Εύβοια<br><small style="color:#999">(Κερασιά)</small></p>
+            </div>
+            <div class="location-card">
+                <div class="icon">📍</div>
+                <p>Σάμος</p>
+            </div>
+            <div class="location-card">
+                <div class="icon">📍</div>
+                <p>Κρήτη</p>
+            </div>
+            <div class="location-card">
+                <div class="icon">📍</div>
+                <p>Κοιλάδα Αξιού</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DISCOVERY SECTION -->
+<div class="timeline-section" id="discovery">
+    <div class="section-header fade-in">
+        <div class="section-tag">Ιστορία</div>
+        <h2>Πώς Ανακαλύφθηκε;</h2>
+        <p>Μια ιστορία 190 χρόνων ανακαλύψεων που ξεκίνησε με έναν Βαυαρό στρατιώτη</p>
+    </div>
+
+    <div class="timeline fade-in">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-year">1835</div>
+                <div class="timeline-title">Η Τυχαία Ανακάλυψη</div>
+                <div class="timeline-desc">
+                    Ένας Βαυαρός στρατιώτης περπατά στην κοίτη του Μεγάλου Ρέματος και βλέπει 
+                    κάτι να γυαλίζει μέσα από το χώμα. Νομίζει ότι βρήκε διαμάντια! 
+                    Αλλά ο καθηγητής Wagner του εξηγεί ότι είναι κρύσταλλοι ασβεστίτη 
+                    σε κοιλότητα απολιθωμένου οστού πιθήκου.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-year">1839</div>
+                <div class="timeline-title">Πρώτη Επιστημονική Δημοσίευση</div>
+                <div class="timeline-desc">
+                    Ο Γερμανός καθηγητής <strong>Wagner</strong> δημοσιεύει την πρώτη 
+                    επιστημονική εργασία για τα πικερμικά απολιθώματα. 
+                    Το 1844 απεικονίζει και τα πρώτα πικερμικά οστά.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-year">1855-1862</div>
+                <div class="timeline-title">Οι Μεγάλες Ανασκαφές Gaudry</div>
+                <div class="timeline-desc">
+                    Ο Γάλλος παλαιοντολόγος <strong>Albert Gaudry</strong> από μέρους 
+                    της Ακαδημίας του Παρισιού πραγματοποιεί εκτεταμένες ανασκαφές. 
+                    Φέρνει στο φως ιππάρια, καμηλοπαρδάλεις, ρινόκερους, πιθήκους και αντιλόπες.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-year">1858-1869</div>
+                <div class="timeline-title">Ο Δαρβίνος και το Πικέρμι</div>
+                <div class="timeline-desc">
+                    Ο <strong>Κάρολος Δαρβίνος</strong> παρακολουθεί τις δημοσιεύσεις 
+                    του Gaudry και αλληλογραφεί μαζί του! Αξιοποιεί τα ευρήματα 
+                    του Πικερμίου στα έργα του για την εξέλιξη των ειδών.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-year">1853</div>
+                <div class="timeline-title">Ελληνική Επιστημονική Παρουσία</div>
+                <div class="timeline-desc">
+                    Ο Έλληνας καθηγητής <strong>Η. Μητσόπουλος</strong> ξεκινά 
+                    συστηματικές ελληνικές ανασκαφές, αντιμετωπίζοντας πολλά εμπόδια 
+                    για να κρατήσει τα απολιθώματα στην Ελλάδα.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-year">1971-1983</div>
+                <div class="timeline-title">Νέες Ανακαλύψεις</div>
+                <div class="timeline-desc">
+                    Ο καθηγητής <strong>Ν. Συμεωνίδης</strong> ανακαλύπτει νέα 
+                    παλαιοντολογική θέση (Κισδάρι/Χωματερή), 3 χιλιόμετρα από 
+                    το Μεγάλο Ρέμα.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-year">2008 - σήμερα</div>
+                <div class="timeline-title">Σύγχρονες Ανασκαφές</div>
+                <div class="timeline-desc">
+                    Ο καθηγητής <strong>Γ. Θεοδώρου</strong> συνεχίζει ανασκαφές 
+                    με υποστήριξη του Δήμου Ραφήνας-Πικερμίου. Νέα είδη 
+                    προσδιορίζονται συνεχώς!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fade-in" style="max-width: 1200px; margin: 3rem auto 0;">
+        <div class="chart-container">
+            <h3>📊 Χρονολόγιο Ανασκαφών στο Πικέρμι</h3>
+            <canvas id="timelineChart" height="100"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- THEORIES SECTION -->
+<section id="theories">
+    <div class="section-header fade-in">
+        <div class="section-tag">Επιστήμη</div>
+        <h2>Θεωρίες Δημιουργίας</h2>
+        <p>Πώς εξηγούν οι επιστήμονες τη συγκέντρωση τόσων ζώων στο Πικέρμι;</p>
+    </div>
+
+    <div class="theories-grid fade-in">
+        <div class="theory-card">
+            <div class="theory-icon">🌵</div>
+            <h3>Θεωρία της Ξηρασίας</h3>
+            <p>
+                Η πιο αποδεκτή θεωρία. Κατά τη διάρκεια μιας <strong>παρατεταμένης ξηρασίας</strong>, 
+                τα ζώα συγκεντρώθηκαν γύρω από τις τελευταίες πηγές νερού στην περιοχή. 
+                Εκεί τα βρήκε ο θάνατος — από δίψα ή από σαρκοφάγα που κυνηγούσαν 
+                τα αδύναμα ζώα. Τα οστά τους θάφτηκαν από ιζήματα και απολιθώθηκαν.
+            </p>
+            <span class="theory-badge badge-main">⭐ Κυρίαρχη Θεωρία</span>
+        </div>
+
+        <div class="theory-card">
+            <div class="theory-icon">🌍</div>
+            <h3>Θεωρία Μετανάστευσης</h3>
+            <p>
+                Κατά το Μειόκαινο, η γεωγραφία της Γης ήταν διαφορετική. 
+                Υπήρχαν <strong>χερσαίες γέφυρες</strong> που ένωναν την Αφρική, 
+                την Ασία και την Ευρώπη. Η Ελλάδα ήταν σταυροδρόμι μεταξύ των ηπείρων, 
+                επιτρέποντας σε ζώα από διαφορετικές περιοχές να συναντηθούν και να 
+                δημιουργήσουν αυτή τη μοναδική πανίδα.
+            </p>
+            <span class="theory-badge badge-secondary">Συμπληρωματική Θεωρία</span>
+        </div>
+
+        <div class="theory-card">
+            <div class="theory-icon">🌡️</div>
+            <h3>Κλιματική Αλλαγή</h3>
+            <p>
+                Κατά το Ανώτερο Μειόκαινο, το κλίμα της Ευρώπης άλλαξε δραματικά. 
+                Τα <strong>τροπικά δάση</strong> υποχώρησαν και στη θέση τους 
+                δημιουργήθηκαν ανοικτές σαβάνες — σαν αυτές της σημερινής Αφρικής. 
+                Αυτό ευνόησε ζώα ανοικτών εκτάσεων (αντιλόπες, ιππάρια, ρινόκεροι) 
+                ενώ οδήγησε στην εξαφάνιση δασόβιων ειδών.
+            </p>
+            <span class="theory-badge badge-secondary">Συμπληρωματική Θεωρία</span>
+        </div>
+    </div>
+
+    <div class="fade-in" style="margin-top: 3rem;">
+        <div class="chart-container">
+            <h3>🌡️ Κλιματική Αλλαγή κατά το Μειόκαινο (εκτιμώμενη θερμοκρασία)</h3>
+            <canvas id="climateChart" height="80"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- ANIMALS SECTION -->
+<div class="animals-section" id="animals">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div class="section-header fade-in">
+            <div class="section-tag" style="background: var(--accent); color: var(--dark);">Ζωολογία</div>
+            <h2>Τα Ζώα της Πικερμικής Πανίδας</h2>
+            <p>Πάνω από 50 είδη ζώων έζησαν στην Αττική πριν από εκατομμύρια χρόνια</p>
+        </div>
+
+        <div class="animals-filter fade-in">
+            <button class="filter-btn active" onclick="filterAnimals('all')">Όλα</button>
+            <button class="filter-btn" onclick="filterAnimals('herbivore')">🌿 Φυτοφάγα</button>
+            <button class="filter-btn" onclick="filterAnimals('carnivore')">🥩 Σαρκοφάγα</button>
+            <button class="filter-btn" onclick="filterAnimals('primate')">🐒 Πρωτεύοντα</button>
+            <button class="filter-btn" onclick="filterAnimals('reptile')">🐢 Ερπετά</button>
+        </div>
+
+        <div class="animals-grid" id="animalsGrid">
+            <!-- Ιππάριο -->
+            <div class="animal-card" data-category="herbivore" onclick="openModal('hipparion')">
+                <div class="animal-img-container">
+                    <img src="images/hipparion.jpg" alt="Ιππάριο">
+                    <span class="animal-category-badge cat-herbivore">Φυτοφάγο</span>
+                </div>
+                <div class="animal-info">
+                    <div class="animal-name">Ιππάριο</div>
+                    <div class="animal-latin">Hipparion sp.</div>
+                    <div class="animal-desc">Τριδάκτυλος πρόγονος του σημερινού αλόγου. Το πιο συνηθισμένο απολίθωμα του Πικερμίου!</div>
+                    <div class="animal-fun-fact">💡 Είχε 3 δάκτυλα αντί για 1 που έχει το σύγχρονο άλογο</div>
+                </div>
+            </div>
+
+            <!-- Μαχαιρόδοντας -->
+            <div class="animal-card" data-category="carnivore" onclick="openModal('machairodus')">
+                <div class="animal-img-container">
+                    <img src="images/machairodus_skull.jpg" alt="Μαχαιρόδοντας">
+                    <span class="animal-category-badge cat-carnivore">Σαρκοφάγο</span>
+                </div>
+                <div class="animal-info">
+                    <div class="animal-name">Μαχαιρόδοντας</div>
+                    <div class="animal-latin">Machairodus aphanistus</div>
+                    <div class="animal-desc">Ο «σαμπρτόδοντος τίγρης» της Αττικής! Κυνηγός με τεράστια κυρτά δόντια σαν μαχαίρια.</div>
+                    <div class="animal-fun-fact">💡 Τα δόντια του έφταναν τα 15 εκατοστά σε μήκος!</div>
+                </div>
+            </div>
+
+            <!-- Δεινοθήριο -->
+            <div class="animal-card" data-category="herbivore" onclick="openModal('dinotherium')">
+                <div class="animal-img-container">
+                    <img src="images/dinotherium.jpg" alt="Δεινοθήριο">
+                    <span class="animal-category-badge cat-herbivore">Φυτοφάγο</span>
+                </div>
+                <div class="animal-info">
+                    <div class="animal-name">Δεινοθήριο</div>
+                    <div class="animal-latin">Dinotherium giganteum</div>
+                    <div class="animal-desc">Γιγαντιαίος πρόγονος του ελέφαντα με χαυλιόδοντες που έδειχναν προς τα κάτω!</div>
+                    <div class="animal-fun-fact">💡 Ήταν ένα από τα μεγαλύτερα χερσαία θηλαστικά που έζησαν ποτέ</div>
+                </div>
+            </div>
+
+            <!-- Γιγαντιαία Χελώνα -->
+            <div class="animal-card" data-category="reptile" onclick="openModal('tortoise')">
+                <div class="animal-img-container">
+                    <img src="images/giant_tortoise.jpg" alt="Γιγαντιαία Χελώνα">
+                    <span class="animal-category-badge cat-reptile">Ερπετό</span>
+                </div>
+                <div class="animal-info">
+                    <div class="animal-name">Γιγαντιαία Χελώνα</div>
+                    <div class="animal-latin">Testudo schafferi</div>
+                    <div class="animal-desc">Χελώνα που ξεπερνούσε σε μέγεθος ένα μικρό αυτοκίνητο! Η μεγαλύτερη χελώνα που έζησε στην Ευρώπη.</div>
+                    <div class="animal-fun-fact">💡 Το καβούκι της έφτανε τα 2 μέτρα σε μήκος!</div>
+                </div>
+            </div>
+
+            <!-- Πίθηκος Πεντέλης -->
+            <div class="animal-card" data-category="primate" onclick="openModal('mesopithecus')">
+                <div class="animal-img-container">
+                    <img src="images/museum_primates.jpg" alt="Πίθηκος Πεντέλης">
+                    <span class="animal-category-badge cat-primate">Πρωτεύον</span>
+                </div>
+                <div class="animal-info">
+                    <div class="animal-name">Πίθηκος Πεντέλης</div>
+                    <div class="animal-latin">Mesopithecus pentelicus</div>
+                    <div class="animal-desc">Ο πρόγονος των σύγχρονων πιθήκων που ζούσε στα δάση της Πεντέλης πριν από εκατομμύρια χρόνια.</div>
+                    <div class="animal-fun-fact">💡 Το πρώτο απολίθωμα που βρέθηκε στο Πικέρμι ήταν οστό πιθήκου!</div>
+                </div>
+            </div>
+
+            <!-- Ύαινα -->
+            <div class="animal-card" data-category="carnivore" onclick="openModal('hyena')">
+                <div class="animal-img-container">
+                    <img src="images/miocene_landscape.jpg" alt="Ύαινα Πικερμίου">
+                    <span class="animal-category-badge cat-carnivore">Σαρκοφάγο</span>
+                </div>
+                <div class="animal-info">
+                    <div class="animal-name">Ύαινα Πικερμίου</div>
+                    <div class="animal-latin">Adcrocuta eximia</div>
+                    <div class="animal-desc">Αρχαία ύαινα που κυνηγούσε στις σαβάνες της Αττικής. Ήταν μεγαλύτερη από τις σύγχρονες ύαινες.</div>
+                    <div class="animal-fun-fact">💡 Ήταν ο κύριος ανταγωνιστής του μαχαιρόδοντα για τη λεία</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DIVERSITY CHARTS -->
+<div class="diversity-section" id="diversity">
+    <div class="diversity-content">
+        <div class="section-header fade-in">
+            <div class="section-tag">Στατιστικά</div>
+            <h2>Η Ποικιλομορφία της Πανίδας</h2>
+            <p>Δες πόσο πλούσια ήταν η ζωή στην Αττική πριν από εκατομμύρια χρόνια</p>
+        </div>
+
+        <div class="charts-grid fade-in">
+            <div class="chart-box">
+                <h3>🐾 Κατανομή Ειδών ανά Κατηγορία</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>📏 Σύγκριση Μεγέθους Ζώων</h3>
+                <canvas id="sizeChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-section" id="gallery">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div class="section-header fade-in">
+            <div class="section-tag" style="background: var(--accent); color: var(--dark);">Φωτογραφίες</div>
+            <h2>Φωτογραφική Γκαλερί</h2>
+            <p>Εικόνες από ανασκαφές, μουσεία και αναπαραστάσεις της Πικερμικής Πανίδας</p>
+        </div>
+
+        <div class="gallery-grid fade-in">
+            <div class="gallery-item">
+                <img src="images/museum_hall.jpg" alt="Μουσείο Παλαιοντολογίας">
+                <div class="gallery-overlay">
+                    <p>Μουσείο Παλαιοντολογίας και Γεωλογίας, Πανεπιστήμιο Αθηνών</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/excavation1.jpg" alt="Ανασκαφή Πικερμίου">
+                <div class="gallery-overlay">
+                    <p>Ανασκαφή στο Πικέρμι — αποκάλυψη απολιθωμένων οστών</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/excavation2.jpg" alt="Παλαιοντολόγοι στο έργο">
+                <div class="gallery-overlay">
+                    <p>Παλαιοντολόγοι αποκαλύπτουν κρανίο ιππάριου</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/museum_primates.jpg" alt="Απολιθώματα πιθήκων">
+                <div class="gallery-overlay">
+                    <p>Απολιθώματα Mesopithecus pentelicus στο μουσείο</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/miocene_landscape.jpg" alt="Τοπίο Μειοκαίνου">
+                <div class="gallery-overlay">
+                    <p>Καλλιτεχνική αναπαράσταση τοπίου Μειοκαίνου</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FUN FACTS -->
+<div class="fun-facts-section">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div class="section-header fade-in">
+            <div class="section-tag" style="background: rgba(255,255,255,0.3); color: white;">Ενδιαφέρον</div>
+            <h2>Εκπληκτικά Γεγονότα!</h2>
+            <p>Πράγματα που δεν ξέρεις για την Πικερμική Πανίδα</p>
+        </div>
+
+        <div class="facts-grid fade-in">
+            <div class="fact-card">
+                <div class="fact-emoji">🦁</div>
+                <h4>Σαν Σύγχρονη Αφρική</h4>
+                <p>«Όλα τα σημερινά ζώα της Αφρικής απαντώνται στις προγονικές τους μορφές στο Πικέρμι» — Καθ. Γ. Θεοδώρου</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-emoji">🚗</div>
+                <h4>Χελώνα-Αυτοκίνητο</h4>
+                <p>Η γιγαντιαία χελώνα Testudo schafferi ήταν μεγαλύτερη από ένα μικρό αυτοκίνητο! Φανταστείτε να τη συναντάτε στο δρόμο...</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-emoji">✉️</div>
+                <h4>Ο Δαρβίνος Γράφει</h4>
+                <p>Ο Κάρολος Δαρβίνος αλληλογραφούσε με τον Gaudry για τα ευρήματα του Πικερμίου και τα χρησιμοποίησε για τη θεωρία της εξέλιξης!</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-emoji">💎</div>
+                <h4>Νόμιζε ότι Βρήκε Διαμάντια!</h4>
+                <p>Ο Βαυαρός στρατιώτης που έκανε την πρώτη ανακάλυψη νόμιζε ότι τα λαμπερά κρυστάλλια ήταν πολύτιμοι λίθοι — ήταν όμως ασβεστίτης σε απολιθωμένο οστό!</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-emoji">🌍</div>
+                <h4>Παγκόσμια Φήμη</h4>
+                <p>Σε όλα τα μεγάλα μουσεία φυσικής ιστορίας στον κόσμο — Λονδίνο, Παρίσι, Βιέννη — υπάρχουν πικερμικά δείγματα!</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-emoji">🔬</div>
+                <h4>Διεθνής Ορολογία</h4>
+                <p>Ο όρος «Πικερμική Πανίδα» είναι επίσημη διεθνής επιστημονική ορολογία που χρησιμοποιείται σε παλαιοντολογικές μελέτες παγκοσμίως.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="quiz-section" id="quiz">
+    <div class="section-header fade-in">
+        <div class="section-tag">Αξιολόγηση</div>
+        <h2>Τεστ Γνώσεων</h2>
+        <p>Δες πόσα έμαθες για την Πικερμική Πανίδα!</p>
+    </div>
+
+    <div class="quiz-container fade-in">
+        <div id="quizContent">
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+            <div class="quiz-question" id="questionText"></div>
+            <div class="quiz-options" id="optionsContainer"></div>
+            <div class="quiz-feedback" id="feedbackBox"></div>
+            <button class="quiz-next-btn" id="nextBtn" onclick="nextQuestion()">Επόμενη Ερώτηση →</button>
+        </div>
+        <div class="quiz-score" id="quizScore">
+            <div class="score-number" id="scoreNumber"></div>
+            <div class="score-message" id="scoreMessage"></div>
+            <button class="quiz-restart" onclick="restartQuiz()">🔄 Ξαναπαίξτε</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="animalModal" onclick="closeModal(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModalBtn()">✕</button>
+        <img class="modal-img" id="modalImg" src="" alt="">
+        <div class="modal-body">
+            <h3 id="modalName"></h3>
+            <div class="latin" id="modalLatin"></div>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        <strong>Η Πικερμική Πανίδα</strong> — Εκπαιδευτική Παρουσίαση για Μαθητές Β΄ Γυμνασίου<br>
+        Πηγές: Μουσείο Παλαιοντολογίας & Γεωλογίας ΕΚΠΑ · Δήμος Ραφήνας-Πικερμίου · 
+        <em>Oryktosploutos.net</em> · <em>Archaiologia.gr</em>
+    </p>
+</footer>
+
+<script>
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== ANIMAL FILTER =====
+function filterAnimals(category) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    document.querySelectorAll('.animal-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+            card.classList.remove('hidden');
+        } else {
+            card.classList.add('hidden');
+        }
+    });
+}
+
+// ===== MODAL DATA =====
+const animalData = {
+    hipparion: {
+        name: 'Ιππάριο',
+        latin: 'Hipparion sp.',
+        img: 'images/hipparion.jpg',
+        desc: 'Το ιππάριο ήταν ένας τριδάκτυλος πρόγονος του σημερινού αλόγου που έζησε κατά το Μειόκαινο. Ήταν μικρότερο από το σύγχρονο άλογο και είχε τρία δάκτυλα στα πόδια του αντί για ένα. Αποτελεί το πιο συνηθισμένο απολίθωμα που βρίσκεται στο Πικέρμι και σε άλλες πικερμικές θέσεις. Το γένος Hipparion εξαπλώθηκε από τη Βόρεια Αμερική σε ολόκληρο τον κόσμο κατά το Μειόκαινο.'
+    },
+    machairodus: {
+        name: 'Μαχαιρόδοντας',
+        latin: 'Machairodus aphanistus',
+        img: 'images/machairodus_skull.jpg',
+        desc: 'Ο μαχαιρόδοντας ήταν ένα μεγάλο αιλουροειδές με εντυπωσιακά μακριά, κυρτά κυνόδοντα που έμοιαζαν με μαχαίρια. Ήταν ο κορυφαίος αρπακτικός της Πικερμικής Πανίδας. Κυνηγούσε μεγάλα φυτοφάγα όπως ιππάρια και νεαρά δεινοθήρια. Τα δόντια του έφταναν τα 15 εκατοστά σε μήκος και ήταν ιδανικά για να τρυπούν τον λαιμό της λείας.'
+    },
+    dinotherium: {
+        name: 'Δεινοθήριο',
+        latin: 'Dinotherium giganteum',
+        img: 'images/dinotherium.jpg',
+        desc: 'Το δεινοθήριο ήταν ένας από τους γιγαντιαίους προγόνους των ελεφάντων. Το χαρακτηριστικό γνώρισμά του ήταν οι χαυλιόδοντες που έδειχναν προς τα κάτω (αντίθετα από τους ελέφαντες που δείχνουν προς τα πάνω). Ήταν ένα από τα μεγαλύτερα χερσαία θηλαστικά που έζησαν ποτέ, με ύψος που έφτανε τα 4 μέτρα στον ώμο.'
+    },
+    tortoise: {
+        name: 'Γιγαντιαία Χελώνα',
+        latin: 'Testudo schafferi',
+        img: 'images/giant_tortoise.jpg',
+        desc: 'Η Testudo schafferi ήταν μια γιγαντιαία χελώνα που ξεπερνούσε σε μέγεθος ένα μικρό αυτοκίνητο! Το καβούκι της έφτανε τα 2 μέτρα σε μήκος. Ήταν η μεγαλύτερη χελώνα που έζησε στην Ευρώπη. Ζούσε σε ανοικτές εκτάσεις και τρεφόταν με φυτά. Η παρουσία γιγαντιαίων χελωνών υποδηλώνει ζεστό και υγρό κλίμα κατά εκείνη την εποχή.'
+    },
+    mesopithecus: {
+        name: 'Πίθηκος Πεντέλης',
+        latin: 'Mesopithecus pentelicus',
+        img: 'images/museum_primates.jpg',
+        desc: 'Ο Mesopithecus pentelicus ήταν ένας μικρός πίθηκος που ζούσε στα δάση της Πεντέλης πριν από 7 εκατομμύρια χρόνια. Ήταν παρόμοιος με τους σύγχρονους πιθήκους Colobus. Το πρώτο απολίθωμα που ανακαλύφθηκε στο Πικέρμι ήταν ένα οστό αυτού του πιθήκου — αυτό που ο Βαυαρός στρατιώτης βρήκε το 1835!'
+    },
+    hyena: {
+        name: 'Ύαινα Πικερμίου',
+        latin: 'Adcrocuta eximia',
+        img: 'images/miocene_landscape.jpg',
+        desc: 'Η Adcrocuta eximia ήταν μια αρχαία ύαινα που κυνηγούσε στις σαβάνες της Αττικής. Ήταν μεγαλύτερη από τις σύγχρονες ύαινες και πιο ικανή κυνηγός. Μαζί με τον μαχαιρόδοντα, ήταν οι κορυφαίοι αρπακτικοί της Πικερμικής Πανίδας. Τα απολιθώματά της είναι από τα πιο συχνά που βρίσκονται στο Πικέρμι.'
+    }
+};
+
+function openModal(animalId) {
+    const data = animalData[animalId];
+    if (!data) return;
+    
+    document.getElementById('modalImg').src = data.img;
+    document.getElementById('modalName').textContent = data.name;
+    document.getElementById('modalLatin').textContent = data.latin;
+    document.getElementById('modalDesc').textContent = data.desc;
+    document.getElementById('animalModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(event) {
+    if (event.target === document.getElementById('animalModal')) {
+        closeModalBtn();
+    }
+}
+
+function closeModalBtn() {
+    document.getElementById('animalModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// ===== CHARTS =====
+// Timeline Chart
+const timelineCtx = document.getElementById('timelineChart').getContext('2d');
+new Chart(timelineCtx, {
+    type: 'bar',
+    data: {
+        labels: ['1835-1850', '1850-1870', '1870-1900', '1900-1940', '1940-1970', '1970-2000', '2000-σήμερα'],
+        datasets: [{
+            label: 'Εκτιμώμενος αριθμός ευρημάτων ανά περίοδο',
+            data: [15, 120, 80, 60, 20, 90, 150],
+            backgroundColor: [
+                'rgba(44, 95, 46, 0.7)',
+                'rgba(151, 188, 98, 0.7)',
+                'rgba(212, 160, 23, 0.7)',
+                'rgba(44, 95, 46, 0.7)',
+                'rgba(151, 188, 98, 0.7)',
+                'rgba(212, 160, 23, 0.7)',
+                'rgba(44, 95, 46, 0.9)',
+            ],
+            borderColor: 'rgba(44, 95, 46, 1)',
+            borderWidth: 2,
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: (ctx) => `Ευρήματα: ~${ctx.raw}`
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: { display: true, text: 'Εκτιμώμενα Ευρήματα' }
+            }
+        }
+    }
+});
+
+// Climate Chart
+const climateCtx = document.getElementById('climateChart').getContext('2d');
+new Chart(climateCtx, {
+    type: 'line',
+    data: {
+        labels: ['23 εκατ.', '20 εκατ.', '17 εκατ.', '14 εκατ.', '11 εκατ.', '8 εκατ.', '7,2 εκατ.', '5 εκατ.'],
+        datasets: [{
+            label: 'Μέση Θερμοκρασία (°C)',
+            data: [18, 20, 22, 21, 19, 17, 15, 13],
+            borderColor: '#e74c3c',
+            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#e74c3c',
+            pointRadius: 5
+        }, {
+            label: 'Βροχόπτωση (σχετική)',
+            data: [70, 75, 80, 72, 60, 45, 35, 30],
+            borderColor: '#3498db',
+            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#3498db',
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'top' },
+            annotation: {
+                annotations: {
+                    pikermi: {
+                        type: 'line',
+                        xMin: 6,
+                        xMax: 6,
+                        borderColor: '#2C5F2E',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        label: {
+                            content: 'Πικερμική Πανίδα',
+                            enabled: true
+                        }
+                    }
+                }
+            }
+        },
+        scales: {
+            y: { beginAtZero: false }
+        }
+    }
+});
+
+// Pie Chart
+const pieCtx = document.getElementById('pieChart').getContext('2d');
+new Chart(pieCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Βοοειδή & Αντιλόπες', 'Ιππίδες', 'Σαρκοφάγα', 'Προβοσκιδωτά', 'Ρινόκεροι', 'Καμηλοπαρδάλεις', 'Άλλα'],
+        datasets: [{
+            data: [30, 15, 20, 10, 10, 8, 7],
+            backgroundColor: [
+                '#2C5F2E', '#97BC62', '#D4A017', '#e74c3c', '#3498db', '#9b59b6', '#95a5a6'
+            ],
+            borderWidth: 2,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 11 } } }
+        }
+    }
+});
+
+// Size Chart
+const sizeCtx = document.getElementById('sizeChart').getContext('2d');
+new Chart(sizeCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Δεινοθήριο', 'Γιγ. Χελώνα', 'Μαχαιρόδοντας', 'Ρινόκερος', 'Ιππάριο', 'Πίθηκος'],
+        datasets: [{
+            label: 'Εκτιμώμενο βάρος (kg)',
+            data: [10000, 800, 350, 3000, 150, 15],
+            backgroundColor: [
+                'rgba(231, 76, 60, 0.8)',
+                'rgba(142, 68, 173, 0.8)',
+                'rgba(231, 76, 60, 0.6)',
+                'rgba(52, 152, 219, 0.8)',
+                'rgba(44, 95, 46, 0.8)',
+                'rgba(151, 188, 98, 0.8)',
+            ],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                type: 'logarithmic',
+                title: { display: true, text: 'Βάρος (kg) - λογαριθμική κλίμακα' }
+            }
+        }
+    }
+});
+
+// ===== QUIZ =====
+const questions = [
+    {
+        q: 'Πόσα εκατομμύρια χρόνια πριν έζησαν τα ζώα της Πικερμικής Πανίδας;',
+        options: ['3,5 εκατομμύρια', '7,2 εκατομμύρια', '65 εκατομμύρια', '200.000 χρόνια'],
+        correct: 1,
+        explanation: 'Τα ζώα της Πικερμικής Πανίδας έζησαν πριν από περίπου 7,2 εκατομμύρια χρόνια, κατά το Ανώτερο Μειόκαινο.'
+    },
+    {
+        q: 'Ποιο ζώο είναι το πιο συνηθισμένο απολίθωμα στο Πικέρμι;',
+        options: ['Δεινοθήριο', 'Μαχαιρόδοντας', 'Ιππάριο', 'Γιγαντιαία Χελώνα'],
+        correct: 2,
+        explanation: 'Το ιππάριο (Hipparion), ο τριδάκτυλος πρόγονος του αλόγου, είναι το πιο συνηθισμένο απολίθωμα που βρίσκεται στο Πικέρμι.'
+    },
+    {
+        q: 'Ποιος διάσημος επιστήμονας αλληλογραφούσε με τον Gaudry για τα ευρήματα του Πικερμίου;',
+        options: ['Αϊνστάιν', 'Νεύτων', 'Δαρβίνος', 'Παστέρ'],
+        correct: 2,
+        explanation: 'Ο Κάρολος Δαρβίνος αλληλογραφούσε με τον Γάλλο παλαιοντολόγο Gaudry και αξιοποίησε τα ευρήματα του Πικερμίου για τη θεωρία της εξέλιξης.'
+    },
+    {
+        q: 'Ποια είναι η κυρίαρχη θεωρία για τη συγκέντρωση τόσων ζώων στο Πικέρμι;',
+        options: ['Θεωρία της Ξηρασίας', 'Θεωρία του Κατακλυσμού', 'Θεωρία της Ηφαιστειακής Έκρηξης', 'Θεωρία της Παγετώδους Περιόδου'],
+        correct: 0,
+        explanation: 'Η θεωρία της ξηρασίας εξηγεί ότι τα ζώα συγκεντρώθηκαν γύρω από τις τελευταίες πηγές νερού κατά τη διάρκεια μιας παρατεταμένης ξηρασίας.'
+    },
+    {
+        q: 'Πώς αποκαλείται το Πικέρμι στην παγκόσμια επιστημονική κοινότητα;',
+        options: ['Ο Παρθενώνας της Παλαιοντολογίας', 'Το Βατικανό της Επιστήμης', 'Η Πυραμίδα της Φύσης', 'Το Κολοσσαίο των Ζώων'],
+        correct: 0,
+        explanation: 'Το Πικέρμι αποκαλείται «Ακρόπολη» ή «Παρθενώνας της Παλαιοντολογίας» λόγω της παγκόσμιας σημασίας των ευρημάτων του.'
+    },
+    {
+        q: 'Ποιο ζώο ήταν μεγαλύτερο από ένα μικρό αυτοκίνητο;',
+        options: ['Το ιππάριο', 'Ο μαχαιρόδοντας', 'Η γιγαντιαία χελώνα', 'Ο πίθηκος Πεντέλης'],
+        correct: 2,
+        explanation: 'Η γιγαντιαία χελώνα Testudo schafferi είχε καβούκι που έφτανε τα 2 μέτρα σε μήκος — μεγαλύτερη από ένα μικρό αυτοκίνητο!'
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById('questionText').textContent = `${currentQuestion + 1}. ${q.q}`;
+    document.getElementById('progressBar').style.width = `${(currentQuestion / questions.length) * 100}%`;
+    
+    const container = document.getElementById('optionsContainer');
+    container.innerHTML = '';
+    q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(i);
+        container.appendChild(btn);
+    });
+    
+    document.getElementById('feedbackBox').className = 'quiz-feedback';
+    document.getElementById('nextBtn').className = 'quiz-next-btn';
+    answered = false;
+}
+
+function selectAnswer(index) {
+    if (answered) return;
+    answered = true;
+    
+    const q = questions[currentQuestion];
+    const options = document.querySelectorAll('.quiz-option');
+    const feedback = document.getElementById('feedbackBox');
+    
+    options.forEach((btn, i) => {
+        if (i === q.correct) btn.classList.add('correct');
+        else if (i === index && i !== q.correct) btn.classList.add('wrong');
+        btn.style.pointerEvents = 'none';
+    });
+    
+    if (index === q.correct) {
+        score++;
+        feedback.textContent = '✅ Σωστά! ' + q.explanation;
+        feedback.className = 'quiz-feedback show correct-fb';
+    } else {
+        feedback.textContent = '❌ Λάθος. ' + q.explanation;
+        feedback.className = 'quiz-feedback show wrong-fb';
+    }
+    
+    document.getElementById('nextBtn').className = 'quiz-next-btn show';
+    if (currentQuestion === questions.length - 1) {
+        document.getElementById('nextBtn').textContent = 'Δες τα αποτελέσματα 🏆';
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        showScore();
+    }
+}
+
+function showScore() {
+    document.getElementById('quizContent').style.display = 'none';
+    const scoreEl = document.getElementById('quizScore');
+    scoreEl.className = 'quiz-score show';
+    
+    document.getElementById('scoreNumber').textContent = `${score}/${questions.length}`;
+    
+    let message = '';
+    const pct = score / questions.length;
+    if (pct === 1) message = '🏆 Τέλειο! Είσαι ειδικός στην Πικερμική Πανίδα!';
+    else if (pct >= 0.7) message = '🌟 Πολύ καλά! Έμαθες πολλά για την Πικερμική Πανίδα!';
+    else if (pct >= 0.5) message = '👍 Καλή προσπάθεια! Ξαναδιάβασε λίγο ακόμα!';
+    else message = '📚 Χρειάζεσαι λίγη επανάληψη. Ξαναπαίξε!';
+    
+    document.getElementById('scoreMessage').textContent = message;
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quizContent').style.display = 'block';
+    document.getElementById('quizScore').className = 'quiz-score';
+    loadQuestion();
+}
+
+// Initialize quiz
+loadQuestion();
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+</body>
+</html>
